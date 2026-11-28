@@ -43,6 +43,14 @@ def excerpt(content, length=160):
     text = re.sub(r'\n+', ' ', text).strip()
     return text[:length] + ('…' if len(text) > length else '')
 
+def search_text(content):
+    """Whole body for the Study search. Keeps code and symbols (ROS2, snake_case, \\argmax)."""
+    text = re.sub(r'!\[.*?\]\(.*?\)', ' ', content)       # remove images
+    text = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', text)  # links → text
+    text = re.sub(r'<[^<>\n]+>', ' ', text)                  # html tags
+    text = re.sub(r'\*\*|`', '', text)                        # bold / code marks
+    return re.sub(r'\s+', ' ', text).strip()
+
 def process_posts():
     posts = []
     posts_dir = '_posts'
@@ -83,6 +91,7 @@ def process_posts():
             'tags': tags,
             'description': fm.get('description', ''),
             'excerpt': excerpt(content),
+            'body': search_text(content),
             'path': path.replace(os.sep, '/')
         })
 
