@@ -2039,3 +2039,38 @@ a.pj-partner:hover img { filter: none; opacity: 1; }
   .edu-item:has(.edu-logo) .edu-period { grid-column: 2; grid-row: 1; }
   .edu-item:has(.edu-logo) .edu-body > div { grid-column: 2; grid-row: 2; }
 }
+
+/* ═══════════════════════════════════════════════
+   ACADEMIC TYPE — text font for the interface; monospace stays for dates, numbers and code
+═══════════════════════════════════════════════ */
+.nav-link, .profile-name-en, .gh-caption, .news-badge, .news-proof, .proj-status, .home-proj-stack,
+.small-link, .page-heading, .sb-label, .sb-cnt, .search-input, .tag-label, .tag-btn, .graph-label,
+.graph-toggle-btn, .graph-reset-btn, .graph-tip, .post-tag, .detail-back, .detail-cat, .post-nav-label,
+.toc-label, .footer-text, .pj-chip, .pj-stack, .pj-link, .pub-empty-note, .pj-media-empty, .pj-partner, .news-more {
+  font-family: var(--sans);
+  letter-spacing: 0.01em;
+}
+.nav-brand { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.nav-link { font-size: 0.82rem; }
+.tag-btn, .post-tag, .pj-link { font-size: 0.72rem; }
+.pj-chip, .proj-status { font-size: 0.66rem; }
+.pj-stack, .pj-partner, .news-more { font-size: 0.74rem; }
+.profile-name-en { font-size: 0.8rem; line-height: 1.6; text-transform: none; color: var(--text-soft); text-align: center; }
+
+/* News: category and proof as quiet grey text instead of coloured pills */
+.news-badge, .news-badge-award, .news-badge-scholarship, .news-badge-talk, .news-badge-publication, .news-badge-note {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  background: none;
+  border: none;
+  padding: 0;
+}
+.news-proof { font-size: 0.72rem; color: var(--text-mute); background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.news-proof:hover { color: var(--vermillion); background: none; }
+
+@media (max-width: 480px) {
+  .nav-brand { font-size: 0.85rem; }
+  .nav-link { font-size: 0.74rem; }
+}
+.about-text a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.about-text a:hover { color: var(--vermillion); text-decoration-color: var(--vermillion); }

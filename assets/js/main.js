@@ -3,6 +3,7 @@
 ═══════════════════════════════════════════════ */
 const SITE = {
   name: 'Bigse0u1',
+  title: 'Undergraduate Researcher<br>Yonsei University',   // 홈 이름 아래 한 줄 소개
   author: 'Taekyeong Lee',
   authorKo: '이태경',   // 한국어 논문에서 내 이름도 굵게 표시
   bio: 'Undergraduate Student in <a href="https://sw.yonsei.ac.kr/" target="_blank">Dept of Software</a>,<br>Yonsei University (Mirae).<br>Research interests in Robotics and VLA.',  avatar: 'assets/img/profile_no_bg.png',
@@ -10,7 +11,7 @@ const SITE = {
   github: 'bigse0u1',
   linkedin: 'https://www.linkedin.com/in/taekyeong-lee-70269b364/',
   scholar: '',
-  intro: 'Hi, I\'m Taekyeong Lee.<br>Undergraduate Student in Dept of Software, Yonsei University (Mirae).<br><br>My research interests lie in Physical AI, Vision-Language-Action (VLA) models, World Action Models (WAM), and dexterous robotic manipulation. I aim to develop intelligent robotic systems that integrate visual, tactile, and language information to understand physical dynamics, predict action outcomes, and interact with the physical world.',
+  intro: 'I am an undergraduate student in the Department of Software at Yonsei University (Mirae) and a research intern at the <a href="https://sd-lab-page.github.io/" target="_blank">Scientific Discovery Lab</a>, advised by Prof. Dong-Hee Shin.<br><br>My research interests lie in Physical AI, Vision-Language-Action (VLA) models, World Action Models (WAM), and dexterous robotic manipulation. I aim to develop intelligent robotic systems that integrate visual, tactile, and language information to understand physical dynamics, predict action outcomes, and interact with the physical world.',
   education: [
     { period: '2025.03 ~', school: 'Yonsei University (Mirae)', degree: 'B.S. Department of Software', logo: 'assets/img/logo/yonsei.svg' },
     { period: '2021.03 –\n2025.02', school: 'Changwon National University', degree: 'Dept. of Electrical, Electronic and Control Engineering (Robotics Control and Instrumentation)', logo: 'assets/img/logo/Changwon.svg' }
@@ -19,14 +20,14 @@ const SITE = {
   // badgeType: award(초록) | scholarship(보라) | talk(파랑) | publication(금색) | note(회색, 기본값)
   // proof: 증빙 이미지/PDF 있으면 경로 적기 (선택)
   news: [
-    { date: '2026.11', text: 'Won <strong>2nd Place (KIAT President\'s Award)</strong> in the Upstage Track of AI Bootcamp Innovation Challenger 2026!', org: 'Ministry of Education · Korea Institute for Advancement of Technology (KIAT)', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/ABIC2026.png' },
-    { date: '2026.11', text: 'Our paper on <strong>Scrub Nurse Robot for Voice-Guided Surgical Instrument Handover</strong> was accepted!', org: 'ICEIC 2027', badge: 'Publication', badgeType: 'publication' },
-    { date: '2026.11', text: 'Won <strong>2nd Place</strong> in the Exhibition Track of the Medical Physical AI Solution Competition!', org: '2026 Y-MAS Project Competition', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/Y-MAS.png' },
-    { date: '2026.11', text: 'Our paper on <strong>물리 시뮬레이션 기반 사전 검증을 통한 LLM 로봇 에이전트의 실패 복구</strong> was accepted!', org: 'KAICTS 2026 Fall', badge: 'Publication', badgeType: 'publication' },
-    { date: '2026.08', text: 'Received the <strong>Academic Excellence Scholarship</strong>!', org: 'Yonsei University', badge: 'Scholarship', badgeType: 'scholarship' },
-    { date: '2026.01', text: 'Won the <strong>Excellence Award</strong> at the HIRA DATATHON!', org: 'Health Insurance Review & Assessment Service', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/HIRA_DATATHON.png' }
-    // 예시: { date: '2026.03', text: 'Our paper <strong>XXX</strong> was accepted!', org: 'CVPR 2026', badge: 'Publication', badgeType: 'publication' }
-    // 예시: { date: '2026.03', text: 'Presented <strong>XXX</strong> as a poster!', org: 'CVPR 2026', badge: 'Talk', badgeType: 'talk' }
+    { date: '2026.11', text: 'Won <strong>2nd Place (KIAT President\'s Award)</strong> in the Upstage Track of AI Bootcamp Innovation Challenger 2026.', org: 'Ministry of Education · Korea Institute for Advancement of Technology (KIAT)', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/ABIC2026.png' },
+    { date: '2026.11', text: 'Our paper on <strong>Scrub Nurse Robot for Voice-Guided Surgical Instrument Handover</strong> was accepted.', org: 'ICEIC 2027', badge: 'Publication', badgeType: 'publication' },
+    { date: '2026.11', text: 'Won <strong>2nd Place</strong> in the Exhibition Track of the Medical Physical AI Solution Competition.', org: '2026 Y-MAS Project Competition', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/Y-MAS.png' },
+    { date: '2026.11', text: 'Our paper on <strong>물리 시뮬레이션 기반 사전 검증을 통한 LLM 로봇 에이전트의 실패 복구</strong> was accepted.', org: 'KAICTS 2026 Fall', badge: 'Publication', badgeType: 'publication' },
+    { date: '2026.08', text: 'Received the <strong>Academic Excellence Scholarship</strong>.', org: 'Yonsei University', badge: 'Scholarship', badgeType: 'scholarship' },
+    { date: '2026.01', text: 'Won the <strong>Excellence Award</strong> at the HIRA DATATHON.', org: 'Health Insurance Review & Assessment Service', badge: 'Award', badgeType: 'award', proof: 'assets/img/AWARDS/HIRA_DATATHON.png' }
+    // 예시: { date: '2026.03', text: 'Our paper <strong>XXX</strong> was accepted.', org: 'CVPR 2026', badge: 'Publication', badgeType: 'publication' }
+    // 예시: { date: '2026.03', text: 'Presented <strong>XXX</strong> as a poster.', org: 'CVPR 2026', badge: 'Talk', badgeType: 'talk' }
   ],
   // Honors & Awards: 수상 목록
   awards: [
@@ -324,7 +325,7 @@ function renderHome() {
         <div>
           <div class="edu-school">
             ${a.title}
-            ${a.proof ? `<a href="${a.proof}" target="_blank" style="font-family:var(--mono);font-size:0.65rem;color:var(--vermillion);margin-left:0.5rem;border-bottom:1px solid rgba(var(--accent-rgb),0.3)">[proof]</a>` : ''}
+            ${a.proof ? `<a href="${a.proof}" target="_blank" style="font-size:0.72rem;font-weight:400;color:var(--vermillion);margin-left:0.5rem;border-bottom:1px solid rgba(var(--accent-rgb),0.3)">[proof]</a>` : ''}
           </div>
           <div class="edu-degree">${a.organizer}</div>
         </div>
@@ -339,7 +340,6 @@ function renderHome() {
 
   // Publications now live on their own tab — see renderPapers()
 
-  document.querySelector('.nav-date').textContent = new Date().toISOString().slice(0,10).replace(/-/g,'.');
 }
 
 /* ═══════════════════════════════════════════════
@@ -883,7 +883,7 @@ function renderGraph() {
   const tagText = nodeEl.filter(d => d.type === 'tag').append('text')
     .attr('dy', d => d.r + 9)
     .attr('text-anchor', 'middle')
-    .style('font-family', 'var(--mono)')
+    .style('font-family', 'var(--sans)')
     .style('font-size', '8.5px')
     .style('fill', cssVar('--text-soft'))
     .style('pointer-events', 'none');
@@ -913,11 +913,11 @@ function renderGraph() {
   legendItems.forEach(([name, col]) => {
     legend.append('circle').attr('cx', lx + 3).attr('cy', -3).attr('r', 3.5).attr('fill', col);
     legend.append('text').attr('x', lx + 11).attr('y', 0).text(name)
-      .style('font-family', 'var(--mono)').style('font-size', '8px').style('fill', cssVar('--text-mute'));
+      .style('font-family', 'var(--sans)').style('font-size', '8px').style('fill', cssVar('--text-mute'));
     lx += 22 + name.length * 5.2;
   });
   legend.append('text').attr('x', lx + 6).attr('y', 0).text('node size = number of posts')
-    .style('font-family', 'var(--mono)').style('font-size', '8px').style('fill', cssVar('--text-mute')).style('opacity', 0.7);
+    .style('font-family', 'var(--sans)').style('font-size', '8px').style('fill', cssVar('--text-mute')).style('opacity', 0.7);
 
   // Resize handle (added once to graph-section)
   if (section && !section.querySelector('.graph-resize-handle')) {
@@ -1308,32 +1308,6 @@ async function loadData() {
 }
 
 /* ═══════════════════════════════════════════════
-   VISITOR COUNT — GoatCounter
-═══════════════════════════════════════════════ */
-async function loadVisitorCount() {
-  const el = document.querySelector('.nav-visitor');
-  if (!el) return;
-
-  const base = 'https://bigse0u1.goatcounter.com/api/v0';
-  const headers = { 'Authorization': 'Bearer pm9ipzzoy95m20ydzeyiol8mvbeukily7doeaazkw6pg5eyj8' };
-  const today = new Date(Date.now() + 9*60*60*1000).toISOString().slice(0, 10);
-
-  try {
-    const [todayRes, totalRes] = await Promise.all([
-      fetch(`${base}/stats/hits?start=${today}&end=${today}&limit=200`, { headers }),
-      fetch(`${base}/stats/hits?start=2020-01-01&end=${today}&limit=200`, { headers })
-    ]);
-    const todayData = await todayRes.json();
-    const totalData = await totalRes.json();
-    const todayCount = (todayData.hits || []).reduce((s, h) => s + h.count, 0);
-    const totalCount = (totalData.hits || []).reduce((s, h) => s + h.count, 0);
-    el.textContent = `today ${todayCount}  ·  total ${totalCount}`;
-  } catch {
-    el.textContent = '';
-  }
-}
-
-/* ═══════════════════════════════════════════════
    GITHUB CONTRIBUTIONS HEATMAP
 ═══════════════════════════════════════════════ */
 const GH_WEEKS = 26;
@@ -1436,7 +1410,7 @@ async function init() {
       <img src="${SITE.avatar}" alt="${SITE.author}" class="profile-photo" onerror="this.style.display='none'">
     </div>
     <h1 class="profile-name">${SITE.author}</h1>
-    <div class="profile-name-en">${SITE.name}</div>
+    <div class="profile-name-en">${SITE.title}</div>
     <div class="profile-links">
       <a href="mailto:${SITE.email}" class="profile-btn" title="Email" aria-label="Email">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -1461,7 +1435,6 @@ async function init() {
 
   // Load data then render based on current hash
   await loadData();
-  loadVisitorCount();
 
   document.getElementById('search-input').addEventListener('input', e => {
     state.searchQuery = e.target.value;
