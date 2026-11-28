@@ -2039,22 +2039,3 @@ a.pj-partner:hover img { filter: none; opacity: 1; }
   .edu-item:has(.edu-logo) .edu-period { grid-column: 2; grid-row: 1; }
   .edu-item:has(.edu-logo) .edu-body > div { grid-column: 2; grid-row: 2; }
 }
-
-/* ═══════════════════════════════════════════════
-   ACADEMIC TYPE — text font for the interface; monospace stays for dates, numbers and code
-═══════════════════════════════════════════════ */
-.nav-link, .gh-caption, .news-badge, .news-proof, .proj-status, .home-proj-stack,
-.small-link, .page-heading, .sb-label, .sb-cnt, .search-input, .tag-label, .tag-btn, .graph-label,
-.graph-toggle-btn, .graph-reset-btn, .graph-tip, .post-tag, .detail-back, .detail-cat, .post-nav-label,
-.toc-label, .footer-text, .pj-chip, .pj-stack, .pj-link, .pub-empty-note, .pj-media-empty, .pj-partner, .news-more {
-  font-family: var(--sans);
-  letter-spacing: 0.01em;
-}
-.nav-link { font-size: 0.82rem; }
-.tag-btn, .post-tag, .pj-link { font-size: 0.72rem; }
-.pj-chip, .proj-status { font-size: 0.66rem; }
-.pj-stack, .pj-partner, .news-more { font-size: 0.74rem; }
-
-@media (max-width: 480px) {
-  .nav-link { font-size: 0.74rem; }
-}

@@ -324,7 +324,7 @@ function renderHome() {
         <div>
           <div class="edu-school">
             ${a.title}
-            ${a.proof ? `<a href="${a.proof}" target="_blank" style="font-size:0.72rem;font-weight:400;color:var(--vermillion);margin-left:0.5rem;border-bottom:1px solid rgba(var(--accent-rgb),0.3)">[proof]</a>` : ''}
+            ${a.proof ? `<a href="${a.proof}" target="_blank" style="font-family:var(--mono);font-size:0.65rem;color:var(--vermillion);margin-left:0.5rem;border-bottom:1px solid rgba(var(--accent-rgb),0.3)">[proof]</a>` : ''}
           </div>
           <div class="edu-degree">${a.organizer}</div>
         </div>
@@ -882,7 +882,7 @@ function renderGraph() {
   const tagText = nodeEl.filter(d => d.type === 'tag').append('text')
     .attr('dy', d => d.r + 9)
     .attr('text-anchor', 'middle')
-    .style('font-family', 'var(--sans)')
+    .style('font-family', 'var(--mono)')
     .style('font-size', '8.5px')
     .style('fill', cssVar('--text-soft'))
     .style('pointer-events', 'none');
@@ -912,11 +912,11 @@ function renderGraph() {
   legendItems.forEach(([name, col]) => {
     legend.append('circle').attr('cx', lx + 3).attr('cy', -3).attr('r', 3.5).attr('fill', col);
     legend.append('text').attr('x', lx + 11).attr('y', 0).text(name)
-      .style('font-family', 'var(--sans)').style('font-size', '8px').style('fill', cssVar('--text-mute'));
+      .style('font-family', 'var(--mono)').style('font-size', '8px').style('fill', cssVar('--text-mute'));
     lx += 22 + name.length * 5.2;
   });
   legend.append('text').attr('x', lx + 6).attr('y', 0).text('node size = number of posts')
-    .style('font-family', 'var(--sans)').style('font-size', '8px').style('fill', cssVar('--text-mute')).style('opacity', 0.7);
+    .style('font-family', 'var(--mono)').style('font-size', '8px').style('fill', cssVar('--text-mute')).style('opacity', 0.7);
 
   // Resize handle (added once to graph-section)
   if (section && !section.querySelector('.graph-resize-handle')) {
