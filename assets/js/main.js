@@ -4,7 +4,6 @@
 const SITE = {
   name: 'Bigse0u1',
   author: 'Taekyeong Lee',
-  robot: true,   // false로 바꾸면 상단 바의 미니 로봇이 사라짐
   authorKo: '이태경',   // 한국어 논문에서 내 이름도 굵게 표시
   bio: 'Undergraduate Student in <a href="https://sw.yonsei.ac.kr/" target="_blank">Dept of Software</a>,<br>Yonsei University (Mirae).<br>Research interests in Robotics and VLA.',  avatar: 'assets/img/profile_no_bg.png',
   email: 'lee.bigse0u1@gmail.com',
@@ -219,118 +218,6 @@ function render() {
 /* ═══════════════════════════════════════════════
    HOME
 ═══════════════════════════════════════════════ */
-/* ═══════════════════════════════════════════════
-   MINI ROBOT — a tiny pixel robot that wanders along the top bar
-═══════════════════════════════════════════════ */
-function initRobot() {
-  const nav = document.querySelector('.nav');
-  if (SITE.robot === false || !nav || nav.querySelector('.bot')) return;
-
-  const bot = document.createElement('div');
-  bot.className = 'bot walk';
-  bot.setAttribute('aria-hidden', 'true');
-  bot.innerHTML = `
-    <span class="bot-z">z</span>
-    <span class="bot-say"></span>
-    <div class="bot-in">
-      <svg viewBox="0 0 11 12" shape-rendering="crispEdges">
-        <rect class="b-tip" x="5" y="0" width="1" height="1"/>
-        <rect class="b-fill" x="5" y="1" width="1" height="1"/>
-        <rect class="b-fill" x="2" y="2" width="7" height="1"/>
-        <rect class="b-fill" x="1" y="3" width="9" height="3"/>
-        <rect class="b-fill" x="2" y="6" width="7" height="1"/>
-        <rect class="b-screen" x="2" y="3" width="7" height="3"/>
-        <rect class="b-eye" x="3" y="4" width="1" height="1"/>
-        <rect class="b-eye" x="7" y="4" width="1" height="1"/>
-        <rect class="b-fill" x="3" y="7" width="5" height="3"/>
-        <rect class="b-eye" x="5" y="8" width="1" height="1"/>
-        <rect class="b-fill b-arm-l" x="2" y="7" width="1" height="3"/>
-        <rect class="b-fill b-arm-r" x="8" y="7" width="1" height="3"/>
-        <rect class="b-fill b-leg-l" x="3" y="10" width="2" height="2"/>
-        <rect class="b-fill b-leg-r" x="6" y="10" width="2" height="2"/>
-      </svg>
-    </div>`;
-  nav.appendChild(bot);
-  const inner = bot.querySelector('.bot-in');
-
-  const SPEED = 26;                       // px per second
-  const phone = matchMedia('(max-width: 820px)');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const rand = (a, b) => a + Math.random() * (b - a);
-  let min = 0, max = 0, x = 0, dir = 1, mode = 'walk', until = 0, laps = 0, last = 0;
-
-  // The robot walks in the empty stretch between the tabs and the date / theme button
-  function bounds() {
-    const nr = nav.getBoundingClientRect();
-    const links = nav.querySelector('.nav-links').getBoundingClientRect();
-    const date = nav.querySelector('.nav-date');
-    const right = (date && date.offsetParent && date.textContent)
-      ? date.getBoundingClientRect().left
-      : nav.querySelector('.theme-toggle').getBoundingClientRect().left;
-    min = links.right - nr.left + 32;
-    max = right - nr.left - 32 - bot.offsetWidth;
-    bot.style.display = (phone.matches || max - min < 90) ? 'none' : '';
-    x = Math.min(Math.max(x, min), Math.max(min, max));
-  }
-  function place() {
-    bot.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-    inner.classList.toggle('left', dir < 0);
-  }
-  function enter(m, t, ms) {
-    mode = m;
-    until = t + ms;
-    bot.className = 'bot ' + m;
-    if (m === 'walk' && Math.random() < 0.5) dir = -dir;
-  }
-  // Click: stop, wave and say hello for a moment
-  const HELLOS = ['Hi!', '안녕하세요!', 'Welcome!', 'Beep boop.'];
-  const say = bot.querySelector('.bot-say');
-  let hello = 0, sayTimer = null;
-  bot.addEventListener('click', () => {
-    say.textContent = HELLOS[hello++ % HELLOS.length];
-    say.classList.add('show');
-    clearTimeout(sayTimer);
-    sayTimer = setTimeout(() => say.classList.remove('show'), 2200);
-    enter('wave', performance.now(), 2200);
-    if (still) setTimeout(() => enter('look', 0, Infinity), 2200);
-  });
-
-  function next(t) {
-    bounds();
-    if (mode !== 'walk') return enter('walk', t, rand(3500, 8000));
-    laps++;
-    const r = Math.random();
-    if (laps % 5 === 0)  enter('sleep', t, rand(7000, 11000));
-    else if (r < 0.35)   enter('wave', t, 1800);
-    else if (r < 0.75)   enter('look', t, rand(1500, 3000));
-    else                 enter('walk', t, rand(3500, 8000));
-  }
-  function tick(t) {
-    const dt = Math.min((t - last) / 1000, 0.1);
-    last = t;
-    if (mode === 'walk') {
-      x += dir * SPEED * dt;
-      if (x >= max) { x = max; dir = -1; }
-      else if (x <= min) { x = min; dir = 1; }
-    }
-    if (t >= until) next(t);
-    place();
-    requestAnimationFrame(tick);
-  }
-
-  bounds();
-  x = min + (max - min) * 0.35;
-  window.addEventListener('resize', () => { bounds(); place(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { bounds(); place(); });
-
-  if (still) {                            // reduced motion: it just stands there
-    enter('look', 0, Infinity);
-    place();
-    return;
-  }
-  requestAnimationFrame(t => { last = t; enter('walk', t, rand(3500, 8000)); tick(t); });
-}
-
 // Home sections rise softly into view as they scroll in (skipped when the visitor prefers less motion)
 let revealObserver = null;
 function setupReveal(root) {
@@ -1564,8 +1451,6 @@ async function init() {
   document.querySelectorAll('.nav-link[data-page]').forEach(l => {
     l.addEventListener('click', () => navigate(l.dataset.page));
   });
-
-  initRobot();
 
   // Today's date in Korea (UTC+9), regardless of the visitor's time zone
   document.querySelector('.nav-date').textContent =
